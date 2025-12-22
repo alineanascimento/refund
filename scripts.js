@@ -175,8 +175,12 @@ expenseList.addEventListener("click", function (event){
 
 
 function formClear(){
+    // Limpa os inputs
     expense.value = ""
     category.value = ""
     amount.value = ""
+
+    // Coloca o foco no input de amount
+    expense.focus()
 
 }
