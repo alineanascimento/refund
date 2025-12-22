@@ -71,6 +71,12 @@ function expenseAdd(newExpense){
 
     // Adiciona o nome e a categoria na div das informacoes da despesa
     expenseInfo.append(expenseName, expenseCategory)
+
+    // Cria o valor da despesa
+    const expenseAmount = document.createElement("span")
+    expenseAmount.classList.add("expense-amount")
+    expenseAmount.innerHTML = `<small>R$</small>${newExpense.amount.toUpperCase().replace("R$","")}`
+
     
     // Adiciona as informaçoes no item
     expenseItem.append(expenseIcon, expenseInfo)
@@ -82,3 +88,4 @@ function expenseAdd(newExpense){
       console.log(error)
     }
 }
+
