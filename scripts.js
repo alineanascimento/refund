@@ -32,7 +32,7 @@ function formatCurrencyBRL(value){
     return value
 }
 // captura o evento de submit do formulario para obter os valores  
-form.onsubmit = (event) =>{
+form.onsubmit = (event) => {
     // previne o comportamento padrão de recarregar a página
     event.preventDefault()
     // cria um objeto com os detalhes na nova despesa
@@ -44,6 +44,8 @@ form.onsubmit = (event) =>{
         amount: amount.value,
         create_at: new Date(),
     }
+    // Chama a função que irá adicionar o item na lista
+    expenseAdd(newExpense)
 }
 
 // Adiciona um novo item na lista
@@ -56,7 +58,7 @@ function expenseAdd(newExpense){
 
     // Cria o icone da categoria
     const expenseIcon = document.createElement("img")
-    expenseIcon.setAttribute("src", `./img/${newExpense.category_id}.svg`)
+    expenseIcon.setAttribute("src", `img/${newExpense.category_id}.svg`)
     expenseIcon.setAttribute("alt", newExpense.category_name)
     
     // Cria a info da despesa
@@ -86,7 +88,7 @@ function expenseAdd(newExpense){
     removeIcon.setAttribute("alt", "remover")
     
     // Adiciona as informaçoes no item
-    expenseItem.append(expenseIcon, expenseInfo, expenseAmount)
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount, removeIcon)
     // Adiciona o item na lista
     expenseList.append(expenseItem)
 
@@ -150,8 +152,9 @@ function updateTotals(){
         // Adiciona o simbolo e o valor formatado
         expensesTotal.append(symbolBRL, total)
     } catch (error) {
-        console.log(error)
         alert("Não foi possível atualizar os totais")
+        console.log(error)
+
 
     }
 }
